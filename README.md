@@ -111,8 +111,3 @@ Featured engineering projects maintained under [ThanhQuy-coder](https://github.c
 ## License
 
 This project is licensed under the [MIT License](./LICENSE).
-
-## Owner Action Items
-
-- `TODO(owner)`: Verify GitHub Pages source branch (`gh-pages`) in repository Settings -> Pages and set `VITE_SITE_URL` once the custom or production domain is finalized.
-- `TODO(owner)`: Add optional LinkedIn profile or CV PDF link if desired.
