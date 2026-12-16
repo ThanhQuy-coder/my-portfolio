@@ -3,7 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Personal Portfolio</title>
+    <title>Thanh Quy | DevPortfolio</title>
+    <meta
+      name="description"
+      content="Engineering portfolio of Thanh Quy: backend architecture, local-first desktop cryptography, and static web delivery."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem('devportfolio.theme');
+          var theme =
+            storedTheme === 'light' || storedTheme === 'dark'
+              ? storedTheme
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.dataset.theme = theme;
+
+          var storedLocale = localStorage.getItem('devportfolio.locale');
+          document.documentElement.lang = storedLocale === 'vi' ? 'vi' : 'en';
+        } catch (_err) {
+          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.lang = 'en';
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

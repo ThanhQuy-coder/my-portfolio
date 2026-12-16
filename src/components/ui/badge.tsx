@@ -8,19 +8,19 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantClasses: Record<BadgeVariant, string> = {
-  default: 'bg-slate-900 text-white border-transparent',
-  secondary: 'bg-slate-100 text-slate-800 border-transparent',
-  outline: 'bg-transparent text-slate-700 border-slate-300',
+  default: 'bg-[var(--accent)] text-[var(--accent-contrast)] border-transparent',
+  secondary: 'bg-[var(--bg-elevated)] text-[var(--text-primary)] border-transparent',
+  outline: 'bg-transparent text-[var(--text-muted)] border-[var(--border-hairline)]',
 };
 
 /**
- * Compact label component for statuses, tags, and metadata.
+ * Compact semantic status label component.
  */
 export function Badge({ className, variant = 'secondary', ...props }: BadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium',
+        'inline-flex items-center rounded-md border px-2.5 py-0.5 font-mono text-[0.875rem] font-medium',
         variantClasses[variant],
         className,
       )}

@@ -1,35 +1,48 @@
+import { useEffect } from 'react';
 import { siteConfig } from '@/config/site';
-import { mockProjects, ProjectCard } from '@/features/projects';
+import { getProjectBySlug } from '@/features/projects';
+import { useLocale } from '@/lib/i18n-context';
+import { useRouter } from '@/lib/router-context';
+import { CaseStudyPage } from './pages/case-study-page';
+import { HomePage } from './pages/home-page';
+import { NotFoundPage } from './pages/not-found-page';
 
 /**
- * Minimal placeholder home view displaying the owner name and one sample project card.
- */
-function HomePlaceholderPage() {
-  const sampleProject = mockProjects.find((project) => project.featured) ?? mockProjects[0];
-
-  return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">{siteConfig.ownerName}</h1>
-        <p className="text-base text-slate-600">{siteConfig.description}</p>
-      </section>
-
-      <section aria-labelledby="sample-project-heading" className="space-y-4">
-        <h2
-          id="sample-project-heading"
-          className="text-sm font-semibold uppercase tracking-wider text-slate-500"
-        >
-          Sample Case Study
-        </h2>
-        {sampleProject ? <ProjectCard project={sampleProject} /> : null}
-      </section>
-    </div>
-  );
-}
-
-/**
- * Application route entry placeholder ready to be expanded with a router library.
+ * Matches browser pathname to overview, project case study detail routes, or 404 fallback.
  */
 export function AppRouter() {
-  return <HomePlaceholderPage />;
+  const { pathname } = useRouter();
+  const { locale } = useLocale();
+
+  const projectPrefix = '/projects/';
+  const matchedSlug = pathname.startsWith(projectPrefix)
+    ? pathname.slice(projectPrefix.length)
+    : null;
+  const matchedProject =
+    matchedSlug && !matchedSlug.includes('/') ? getProjectBySlug(matchedSlug) : undefined;
+
+  useEffect(() => {
+    if (pathname === '/') {
+      document.title = `${siteConfig.ownerName} | ${siteConfig.siteName}`;
+      return;
+    }
+    if (matchedProject) {
+      document.title = `${matchedProject.title} | ${siteConfig.ownerName}`;
+      return;
+    }
+    document.title =
+      locale === 'en'
+        ? `Page not found | ${siteConfig.ownerName}`
+        : `Không tìm thấy trang | ${siteConfig.ownerName}`;
+  }, [locale, matchedProject, pathname]);
+
+  if (pathname === '/') {
+    return <HomePage />;
+  }
+
+  if (matchedProject) {
+    return <CaseStudyPage project={matchedProject} />;
+  }
+
+  return <NotFoundPage pathname={pathname} />;
 }

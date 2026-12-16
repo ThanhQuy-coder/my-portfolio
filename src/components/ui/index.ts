@@ -8,3 +8,9 @@ export {
   CardTitle,
   type CardProps,
 } from './card';
+export { SectionHeading, type SectionHeadingProps } from './section-heading';
+export {
+  SegmentedControl,
+  type SegmentedControlProps,
+  type SegmentedOption,
+} from './segmented-control';

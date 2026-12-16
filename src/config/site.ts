@@ -14,14 +14,14 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  siteName: readEnv(import.meta.env.VITE_SITE_NAME, 'My Portfolio'),
-  ownerName: readEnv(import.meta.env.VITE_OWNER_NAME, 'Your Name'),
-  ownerRole: readEnv(import.meta.env.VITE_OWNER_ROLE, 'Full-Stack Developer'),
+  siteName: readEnv(import.meta.env.VITE_SITE_NAME, 'DevPortfolio'),
+  ownerName: readEnv(import.meta.env.VITE_OWNER_NAME, 'Thanh Quy'),
+  ownerRole: readEnv(import.meta.env.VITE_OWNER_ROLE, 'Backend & Full-Stack Software Engineer'),
   description: readEnv(
     import.meta.env.VITE_SITE_DESCRIPTION,
-    'Personal portfolio and selected engineering case studies.',
+    'Engineering portfolio covering backend architecture, local-first security, and static web delivery.',
   ),
-  url: readEnv(import.meta.env.VITE_SITE_URL, 'https://example.com'),
-  contactEmail: readEnv(import.meta.env.VITE_CONTACT_EMAIL, 'hello@example.com'),
-  githubUrl: readEnv(import.meta.env.VITE_GITHUB_URL, 'https://github.com/username'),
+  url: readEnv(import.meta.env.VITE_SITE_URL, ''),
+  contactEmail: readEnv(import.meta.env.VITE_CONTACT_EMAIL, 'quyht2908@gmail.com'),
+  githubUrl: readEnv(import.meta.env.VITE_GITHUB_URL, 'https://github.com/ThanhQuy-coder'),
 };
