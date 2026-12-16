@@ -8,15 +8,16 @@
 
 Mọi lệnh sau đã được xác minh chạy trực tiếp trên repo (Node `>=20.19.0` hoặc `>=22.13.0`, khuyến nghị Node 22 LTS):
 
-| Mục đích         | Lệnh                   | Ghi chú                                                  |
-| :--------------- | :--------------------- | :------------------------------------------------------- |
-| Chạy local dev   | `npm run dev`          | Khởi động Vite HMR server                                |
-| Build production | `npm run build`        | Chạy `tsc -b && vite build`, xuất ra `dist/`             |
-| Kiểm tra lint    | `npm run lint`         | Chạy `eslint .` (flat config)                            |
-| Kiểm tra format  | `npm run format:check` | Chạy `prettier --check .`                                |
-| Tự động format   | `npm run format`       | Chạy `prettier --write .`                                |
-| Chạy test 1 lần  | `npm test -- --run`    | Chạy Vitest + React Testing Library (dùng cho CI/verify) |
-| Preview build    | `npm run preview`      | Xem trước bản build tĩnh từ `dist/`                      |
+| Mục đích         | Lệnh                   | Ghi chú                                                                          |
+| :--------------- | :--------------------- | :------------------------------------------------------------------------------- |
+| Chạy local dev   | `npm run dev`          | Khởi động Vite HMR server                                                        |
+| Build production | `npm run build`        | Chạy `tsc -b && vite build`, xuất ra `dist/`                                     |
+| Kiểm tra lint    | `npm run lint`         | Chạy `eslint .` (flat config)                                                    |
+| Kiểm tra format  | `npm run format:check` | Chạy `prettier --check .`                                                        |
+| Tự động format   | `npm run format`       | Chạy `prettier --write .`                                                        |
+| Chạy test 1 lần  | `npm test -- --run`    | Chạy Vitest + React Testing Library (dùng cho CI/verify)                         |
+| Preview build    | `npm run preview`      | Xem trước bản build tĩnh từ `dist/`                                              |
+| Deploy GH Pages  | `npm run deploy`       | Chạy `predeploy` (`build` + `dist/404.html`) và đẩy `dist/` lên nhánh `gh-pages` |
 
 ## Quy ước tóm tắt
 

@@ -14,8 +14,8 @@ flowchart LR
   Features --> AppShell["App Shell, Pages, and Router (src/app/)"]
   Data --> AppShell
   AppShell --> Entry["DOM Entry (src/main.tsx, index.html)"]
-  Entry --> Build["Vite Static Build (dist/)"]
-  Build --> Deploy["Static Hosting (Cloudflare Pages primary, GitHub Pages fallback)"]
+  Entry --> Build["Vite Static Build (dist/, base: /my-portfolio/)"]
+  Build --> Deploy["Static Hosting (GitHub Pages via gh-pages, Cloudflare Pages alternative)"]
 ```
 
 ## Directory Roles (`src/`)
@@ -51,7 +51,7 @@ Imports flow strictly upward toward `src/app/`. Lower layers must never import f
 
 ## Static Build & Deployment
 
-- **Type-check & bundle:** `npm run build` executes `tsc -b` (project references for `tsconfig.app.json` and `tsconfig.node.json`) followed by `vite build`, emitting static files into `dist/`.
-- **Primary host — Cloudflare Pages:** Serves from root (`/`), requires no Vite `base` override, and supports client-side deep links (`/projects/:slug`) via SPA fallback when no `404.html` overrides routing. Build command: `npm run build`; output directory: `dist`.
-- **Fallback host — GitHub Pages:** Deploying under a repository subpath (`/<repo>/`) requires setting `base` in `vite.config.ts` (`TODO(owner): decide whether a GitHub Pages subpath configuration and deploy workflow are needed`).
-- **Architectural Decisions:** Significant structural changes are recorded under [docs/decisions/](./decisions/0001-record-architecture-decisions.md) and [ADR-0002 (Client-Side Routing)](./decisions/0002-client-side-routing.md).
+- **Type-check & bundle:** `npm run build` executes `tsc -b` (project references for `tsconfig.app.json` and `tsconfig.node.json`) followed by `vite build` with `base: '/my-portfolio/'`, emitting static files into `dist/`.
+- **Primary host — GitHub Pages (`gh-pages`):** `src/lib/router.tsx` reads `import.meta.env.BASE_URL` so routes (`/`, `/projects/:slug`) resolve cleanly under `/my-portfolio/`. Running `npm run deploy` executes `predeploy` (building `dist/` and copying `dist/index.html` to `dist/404.html` for SPA deep-link reloads) and publishes `dist/` to the `gh-pages` branch (`https://thanhquy-coder.github.io/my-portfolio/`).
+- **Alternative host — Cloudflare Pages:** Serving from a root domain (`/`) requires switching `base` back to `'/'` in `vite.config.ts` and running `npm run build` (`dist/` without `404.html`).
+- **Architectural Decisions:** Significant structural changes are recorded under [docs/decisions/](./decisions/0001-record-architecture-decisions.md), [ADR-0002 (Client-Side Routing)](./decisions/0002-client-side-routing.md), and [ADR-0003 (GitHub Pages Deployment)](./decisions/0003-github-pages-deployment.md).

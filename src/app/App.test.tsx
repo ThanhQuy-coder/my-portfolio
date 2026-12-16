@@ -1,12 +1,20 @@
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { I18nProvider } from '@/lib/i18n';
+import { RouterProvider } from '@/lib/router';
+import { withBasePath } from '@/lib/router-context';
+import { ThemeProvider } from '@/lib/theme';
 import App from './App';
+import { AppLayout } from './layout';
+import { AppRouter } from './router';
+
+const activeBase = import.meta.env.BASE_URL ?? '/';
 
 describe('DevPortfolio App', () => {
   beforeEach(() => {
     window.localStorage.clear();
-    window.history.replaceState(null, '', '/');
+    window.history.replaceState(null, '', withBasePath('/', activeBase));
     document.documentElement.dataset.theme = 'dark';
     document.documentElement.lang = 'en';
     Object.defineProperty(window, 'scrollTo', {
@@ -43,11 +51,11 @@ describe('DevPortfolio App', () => {
     expect(within(topologyRegion).getByRole('heading', { level: 2, name: 'SAP' })).toBeVisible();
     expect(
       within(topologyRegion).getByRole('link', { name: /Read SAP case study/i }),
-    ).toHaveAttribute('href', '/projects/sap');
+    ).toHaveAttribute('href', withBasePath('/projects/sap', activeBase));
   });
 
   it('supports direct deep linking to /projects/repairshop without fabricated metrics', () => {
-    window.history.replaceState(null, '', '/projects/repairshop');
+    window.history.replaceState(null, '', withBasePath('/projects/repairshop', activeBase));
     render(<App />);
 
     expect(screen.getByRole('heading', { level: 1, name: 'RepairShop' })).toBeInTheDocument();
@@ -58,7 +66,7 @@ describe('DevPortfolio App', () => {
 
   it('supports direct deep linking to /projects/sap and /projects/ppe-landing-page', async () => {
     const user = userEvent.setup();
-    window.history.replaceState(null, '', '/projects/sap');
+    window.history.replaceState(null, '', withBasePath('/projects/sap', activeBase));
     const { unmount } = render(<App />);
 
     expect(screen.getByRole('heading', { level: 1, name: 'SAP' })).toBeInTheDocument();
@@ -74,7 +82,7 @@ describe('DevPortfolio App', () => {
 
     unmount();
 
-    window.history.replaceState(null, '', '/projects/ppe-landing-page');
+    window.history.replaceState(null, '', withBasePath('/projects/ppe-landing-page', activeBase));
     render(<App />);
     expect(screen.getByRole('heading', { level: 1, name: 'PPE.LandingPage' })).toBeInTheDocument();
     expect(screen.getByText('219')).toBeInTheDocument();
@@ -91,11 +99,11 @@ describe('DevPortfolio App', () => {
       await user.click(firstLink);
     }
 
-    expect(window.location.pathname).toBe('/projects/repairshop');
+    expect(window.location.pathname).toBe(withBasePath('/projects/repairshop', activeBase));
     expect(screen.getByRole('heading', { level: 1, name: 'RepairShop' })).toBeInTheDocument();
 
     act(() => {
-      window.history.replaceState(null, '', '/');
+      window.history.replaceState(null, '', withBasePath('/', activeBase));
       window.dispatchEvent(new PopStateEvent('popstate'));
     });
 
@@ -104,8 +112,36 @@ describe('DevPortfolio App', () => {
     ).toBeInTheDocument();
   });
 
+  it('resolves routes and link hrefs under /my-portfolio/ GitHub Pages subpath', async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, '', '/my-portfolio/projects/sap');
+
+    render(
+      <ThemeProvider>
+        <I18nProvider>
+          <RouterProvider basePath="/my-portfolio/">
+            <AppLayout>
+              <AppRouter />
+            </AppLayout>
+          </RouterProvider>
+        </I18nProvider>
+      </ThemeProvider>,
+    );
+
+    expect(screen.getByRole('heading', { level: 1, name: 'SAP' })).toBeInTheDocument();
+    const backLink = screen.getByRole('link', { name: /All case studies/i });
+    expect(backLink).toHaveAttribute('href', '/my-portfolio/#systems');
+
+    const nextLink = screen.getByRole('link', { name: /PPE\.LandingPage/i });
+    expect(nextLink).toHaveAttribute('href', '/my-portfolio/projects/ppe-landing-page');
+
+    await user.click(nextLink);
+    expect(window.location.pathname).toBe('/my-portfolio/projects/ppe-landing-page');
+    expect(screen.getByRole('heading', { level: 1, name: 'PPE.LandingPage' })).toBeInTheDocument();
+  });
+
   it('renders Not Found page for unknown routes', () => {
-    window.history.replaceState(null, '', '/projects/non-existent');
+    window.history.replaceState(null, '', withBasePath('/projects/non-existent', activeBase));
     render(<App />);
 
     expect(screen.getByRole('heading', { level: 1, name: /Page not found/i })).toBeInTheDocument();

@@ -1,6 +1,6 @@
 # DevPortfolio
 
-Personal portfolio web application for a Backend / Full-stack Software Engineer, built to present engineering experience, technical profile, and Architecture Case Studies (distributed systems, microservices, and full-stack web) to recruiters and Tech Leads.
+Personal portfolio web application for **Thanh Quy** (Backend & Full-stack Software Engineer), built to present engineering experience, technical architecture, and verified Case Studies (`RepairShop`, `SAP`, `PPE.LandingPage`) to recruiters and Tech Leads.
 
 ## Tech Stack
 
@@ -9,7 +9,7 @@ Personal portfolio web application for a Backend / Full-stack Software Engineer,
 - **Architecture:** Feature-based Modular Frontend (Static Data-Driven, zero backend runtime dependency)
 - **Testing:** Vitest `5.1.x`, React Testing Library `16.3.x`, `@testing-library/jest-dom`, `jsdom`
 - **Code Quality:** ESLint `10.17.x` (flat config), `typescript-eslint`, Prettier `3.10.x`
-- **Hosting:** Static build deployed primarily to Cloudflare Pages (GitHub Pages supported as fallback)
+- **Hosting:** Static build deployed via `gh-pages` to GitHub Pages (Cloudflare Pages supported as alternative)
 
 ## Prerequisites
 
@@ -18,10 +18,10 @@ Personal portfolio web application for a Backend / Full-stack Software Engineer,
 
 ## Getting Started
 
-1. Clone the repository (`TODO(owner): replace <portfolio-repo> with this portfolio repository name`):
+1. Clone the repository:
 
    ```bash
-   git clone https://github.com/ThanhQuy-coder/<portfolio-repo>.git
+   git clone https://github.com/ThanhQuy-coder/my-portfolio.git
    cd my-portfolio
    ```
 
@@ -47,16 +47,17 @@ Personal portfolio web application for a Backend / Full-stack Software Engineer,
 
 ## Available Scripts
 
-| Command                | Description                                                               |
-| :--------------------- | :------------------------------------------------------------------------ |
-| `npm run dev`          | Start the Vite development server with HMR                                |
-| `npm run build`        | Type-check (`tsc -b`) and produce the production static bundle in `dist/` |
-| `npm run preview`      | Preview the production build locally                                      |
-| `npm run lint`         | Run ESLint across the repository                                          |
-| `npm run format`       | Format supported files in place with Prettier                             |
-| `npm run format:check` | Check formatting without modifying files                                  |
-| `npm test`             | Run Vitest in watch mode                                                  |
-| `npm test -- --run`    | Run the Vitest test suite once (used in CI)                               |
+| Command                | Description                                                                                            |
+| :--------------------- | :----------------------------------------------------------------------------------------------------- |
+| `npm run dev`          | Start the Vite development server with HMR                                                             |
+| `npm run build`        | Type-check (`tsc -b`) and produce the production static bundle in `dist/`                              |
+| `npm run preview`      | Preview the production build locally                                                                   |
+| `npm run deploy`       | Build via `predeploy` (with `dist/404.html` SPA fallback) and publish `dist/` to the `gh-pages` branch |
+| `npm run lint`         | Run ESLint across the repository                                                                       |
+| `npm run format`       | Format supported files in place with Prettier                                                          |
+| `npm run format:check` | Check formatting without modifying files                                                               |
+| `npm test`             | Run Vitest in watch mode                                                                               |
+| `npm test -- --run`    | Run the Vitest test suite once (used in CI)                                                            |
 
 ## Project Structure
 
@@ -66,26 +67,25 @@ Personal portfolio web application for a Backend / Full-stack Software Engineer,
 ├── .github/                # CI workflow and PR template
 ├── docs/                   # Architecture, conventions, glossary, tasks, ADRs
 └── src/
-    ├── app/                # Application entry, root layout, router placeholder, smoke test
-    ├── components/ui/      # Reusable UI primitives (Card, Badge)
+    ├── app/                # Application entry, root layout, pages, router matcher, tests
+    ├── components/ui/      # Reusable UI primitives (SegmentedControl, SectionHeading, Card, Badge)
     ├── config/             # Environment-backed site configuration (site.ts)
-    ├── features/projects/  # Case study types, static mock data, ProjectCard
-    ├── lib/                # Shared utilities (cn)
+    ├── features/projects/  # Verified case study types, data, interactive SVG diagrams, ProjectBand
+    ├── lib/                # Shared utilities (cn, i18n, theme, History API router)
     └── test/               # Vitest + RTL setup
 ```
 
 ## Deployment
 
-### Primary: Cloudflare Pages
+### Primary: GitHub Pages (`gh-pages`)
 
-1. Connect the repository in Cloudflare Pages and target the `main` branch.
-2. Set **Build command** to `npm run build` and **Build output directory** to `dist`.
-3. Configure any public `VITE_*` environment variables in Cloudflare Pages project settings.
-4. No custom Vite `base` path change is needed when serving from the root domain (`/`).
+- `vite.config.ts` sets `base: '/my-portfolio/'`, and the History API router (`src/lib/router.tsx`) reads `import.meta.env.BASE_URL` so deep links resolve under `/my-portfolio/`.
+- Running `npm run deploy` executes `predeploy` (`npm run build` + copying `dist/index.html` to `dist/404.html` for SPA fallback) and pushes `dist/` to the `gh-pages` branch (`https://thanhquy-coder.github.io/my-portfolio/`).
+- Recorded in [ADR-0003](./docs/decisions/0003-github-pages-deployment.md).
 
-### Fallback: GitHub Pages
+### Alternative: Cloudflare Pages (Root Domain)
 
-If deploying to a GitHub Pages project subpath (`https://<user>.github.io/<repo>/`), configure `base: '/<repo>/'` in `vite.config.ts` and record an ADR before enabling a Pages workflow (`TODO(owner): confirm whether a GitHub Pages fallback workflow is needed`).
+If deploying to a root domain on Cloudflare Pages (`/`), set `base: '/'` in `vite.config.ts` (instead of `'/my-portfolio/'`), use `npm run build` with output directory `dist` (without `404.html`), and configure public `VITE_*` variables in project settings.
 
 ## Project Repositories
 
@@ -102,6 +102,8 @@ Featured engineering projects maintained under [ThanhQuy-coder](https://github.c
 - [Domain Glossary](./docs/GLOSSARY.md)
 - [Task Tracker & Session Log](./docs/TASKS.md)
 - [Architecture Decision Records (ADRs)](./docs/decisions/0001-record-architecture-decisions.md)
+- [ADR-0002: Client-Side Routing](./docs/decisions/0002-client-side-routing.md)
+- [ADR-0003: GitHub Pages Deployment](./docs/decisions/0003-github-pages-deployment.md)
 - [Contributing Guide](./CONTRIBUTING.md)
 - [Changelog](./CHANGELOG.md)
 - [AI Agent Guide](./AGENTS.md)
@@ -112,5 +114,5 @@ This project is licensed under the [MIT License](./LICENSE).
 
 ## Owner Action Items
 
-- `TODO(owner)`: Provide the final portfolio repository URL, live production domain, and optional LinkedIn profile link.
-- `TODO(owner)`: Replace sample entries in `src/features/projects/data/mock-projects.ts` with official Architecture Case Studies from the project repositories listed above.
+- `TODO(owner)`: Verify GitHub Pages source branch (`gh-pages`) in repository Settings -> Pages and set `VITE_SITE_URL` once the custom or production domain is finalized.
+- `TODO(owner)`: Add optional LinkedIn profile or CV PDF link if desired.

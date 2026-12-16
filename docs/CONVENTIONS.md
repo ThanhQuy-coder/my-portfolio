@@ -4,13 +4,13 @@ These conventions reflect the active configuration in `tsconfig.app.json`, `tsco
 
 ## Naming Conventions
 
-| Artifact                             | Convention                   | Existing Examples                                                          |
-| :----------------------------------- | :--------------------------- | :------------------------------------------------------------------------- |
-| Feature, UI, config, and lib files   | `kebab-case`                 | `project-card.tsx`, `mock-projects.ts`, `badge.tsx`, `site.ts`, `utils.ts` |
-| App entry component & its test       | `PascalCase`                 | `src/app/App.tsx`, `src/app/App.test.tsx`                                  |
-| React components, interfaces, types  | `PascalCase`                 | `ProjectCard`, `ProjectCaseStudy`, `SiteConfig`, `BadgeVariant`            |
-| Functions, variables, config objects | `camelCase`                  | `cn`, `siteConfig`, `mockProjects`, `readEnv`                              |
-| Public env variables                 | `VITE_` + `UPPER_SNAKE_CASE` | `VITE_SITE_NAME`, `VITE_OWNER_NAME`                                        |
+| Artifact                             | Convention                   | Existing Examples                                                     |
+| :----------------------------------- | :--------------------------- | :-------------------------------------------------------------------- |
+| Feature, UI, config, and lib files   | `kebab-case`                 | `project-band.tsx`, `projects.ts`, `badge.tsx`, `site.ts`, `utils.ts` |
+| App entry component & its test       | `PascalCase`                 | `src/app/App.tsx`, `src/app/App.test.tsx`                             |
+| React components, interfaces, types  | `PascalCase`                 | `ProjectBand`, `ProjectCaseStudy`, `SiteConfig`, `BadgeVariant`       |
+| Functions, variables, config objects | `camelCase`                  | `cn`, `siteConfig`, `projects`, `readEnv`                             |
+| Public env variables                 | `VITE_` + `UPPER_SNAKE_CASE` | `VITE_SITE_NAME`, `VITE_OWNER_NAME`                                   |
 
 ## Imports & Module Resolution
 
@@ -62,6 +62,6 @@ Both `tsconfig.app.json` and `tsconfig.node.json` enforce:
 Current verified dependencies in `package.json`:
 
 - **Production:** `react`, `react-dom`, `clsx`, `tailwind-merge`
-- **Development / Tooling:** `vite`, `@vitejs/plugin-react`, `tailwindcss`, `@tailwindcss/vite`, `typescript`, `@types/react`, `@types/react-dom`, `@types/node`, `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/dom`, `@testing-library/jest-dom`, `@testing-library/user-event`, `eslint`, `@eslint/js`, `globals`, `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`, `prettier`, `eslint-config-prettier`
+- **Development / Tooling:** `vite`, `@vitejs/plugin-react`, `tailwindcss`, `@tailwindcss/vite`, `typescript`, `@types/react`, `@types/react-dom`, `@types/node`, `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/dom`, `@testing-library/jest-dom`, `@testing-library/user-event`, `eslint`, `@eslint/js`, `globals`, `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`, `prettier`, `eslint-config-prettier`, `gh-pages`
 
 **Rule:** Do not install any new npm package (including routers, icon packs, or animation libraries) without explicit owner approval and an ADR if it introduces an architectural dependency.
