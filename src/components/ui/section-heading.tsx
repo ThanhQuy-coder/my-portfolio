@@ -8,14 +8,14 @@ export interface SectionHeadingProps {
 }
 
 /**
- * Primary section heading adhering to the 3-size body typography discipline without eyebrow kickers.
+ * Primary section heading adhering to the Poster Editorial display typography scale.
  */
 export function SectionHeading({ id, children, className }: SectionHeadingProps) {
   return (
     <h2
       id={id}
       className={cn(
-        'text-section font-semibold text-[var(--text-primary)] tracking-[-0.025em]',
+        'font-display text-[clamp(2rem,3.8vw,3.25rem)] leading-[0.96] tracking-[-0.01em] text-[var(--text-primary)] uppercase',
         className,
       )}
     >

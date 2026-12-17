@@ -11,6 +11,7 @@ export interface SiteConfig {
   url: string;
   contactEmail: string;
   githubUrl: string;
+  avatarUrl: string;
 }
 
 export const siteConfig: SiteConfig = {
@@ -24,4 +25,8 @@ export const siteConfig: SiteConfig = {
   url: readEnv(import.meta.env.VITE_SITE_URL, ''),
   contactEmail: readEnv(import.meta.env.VITE_CONTACT_EMAIL, 'quyht2908@gmail.com'),
   githubUrl: readEnv(import.meta.env.VITE_GITHUB_URL, 'https://github.com/ThanhQuy-coder'),
+  avatarUrl: readEnv(
+    import.meta.env.VITE_AVATAR_URL,
+    'https://github.com/ThanhQuy-coder.png?s=640',
+  ),
 };

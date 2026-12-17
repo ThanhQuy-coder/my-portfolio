@@ -12,24 +12,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap"
     />
     <script>
       (function () {
         try {
           var storedTheme = localStorage.getItem('devportfolio.theme');
-          var theme =
-            storedTheme === 'light' || storedTheme === 'dark'
-              ? storedTheme
-              : window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
-                ? 'light'
-                : 'dark';
+          var theme = storedTheme === 'dark' ? 'dark' : 'light';
           document.documentElement.dataset.theme = theme;
 
           var storedLocale = localStorage.getItem('devportfolio.locale');
           document.documentElement.lang = storedLocale === 'vi' ? 'vi' : 'en';
         } catch (_err) {
-          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.dataset.theme = 'light';
           document.documentElement.lang = 'en';
         }
       })();

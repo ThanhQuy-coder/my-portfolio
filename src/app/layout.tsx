@@ -16,7 +16,7 @@ const LOCALE_OPTIONS: readonly { value: Locale; label: string; ariaLabel: string
 ];
 
 /**
- * Persistent application shell with a borderless-to-surface header and minimal footer.
+ * Persistent application shell with a slim borderless-to-surface header and archival poster footer.
  */
 export function AppLayout({ children }: AppLayoutProps) {
   const { locale, setLocale } = useLocale();
@@ -34,14 +34,14 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   const themeOptions: readonly { value: Theme; label: string; ariaLabel: string }[] = [
     {
-      value: 'dark',
-      label: locale === 'en' ? 'Dark' : 'Tối',
-      ariaLabel: locale === 'en' ? 'Use dark theme' : 'Dùng giao diện tối',
-    },
-    {
       value: 'light',
       label: locale === 'en' ? 'Light' : 'Sáng',
       ariaLabel: locale === 'en' ? 'Use light theme' : 'Dùng giao diện sáng',
+    },
+    {
+      value: 'dark',
+      label: locale === 'en' ? 'Dark' : 'Tối',
+      ariaLabel: locale === 'en' ? 'Use dark theme' : 'Dùng giao diện tối',
     },
   ];
 
@@ -51,7 +51,7 @@ export function AppLayout({ children }: AppLayoutProps) {
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
       <a
         href="#main-content"
-        className="bp-focus-ring sr-only fixed top-3 left-3 z-50 rounded-md bg-[var(--accent)] px-3 py-2 text-meta font-semibold text-[var(--accent-contrast)] focus:not-sr-only"
+        className="bp-focus-ring sr-only fixed top-3 left-3 z-50 rounded-full bg-[var(--accent)] px-4 py-2 text-meta font-semibold text-[var(--accent-contrast)] focus:not-sr-only"
       >
         {locale === 'en' ? 'Skip to content' : 'Chuyển tới nội dung chính'}
       </a>
@@ -64,10 +64,10 @@ export function AppLayout({ children }: AppLayoutProps) {
             : 'border-transparent bg-transparent',
         )}
       >
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:flex-nowrap sm:px-8">
+        <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-3 px-5 py-3.5 sm:flex-nowrap sm:px-10 lg:px-14">
           <RouterLink
             to="/"
-            className="bp-focus-ring bp-transition-colors text-[1.125rem] font-semibold tracking-tight text-[var(--text-primary)] hover:text-[var(--accent)]"
+            className="bp-focus-ring bp-transition-colors text-[1.0625rem] font-extrabold tracking-tight text-[var(--text-primary)] hover:text-[var(--accent)]"
           >
             {siteConfig.ownerName}
           </RouterLink>
@@ -78,14 +78,21 @@ export function AppLayout({ children }: AppLayoutProps) {
           >
             <RouterLink
               to="/#systems"
-              className="bp-focus-ring bp-transition-colors text-meta font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              className="bp-focus-ring bp-transition-colors text-meta font-semibold text-[var(--text-muted)] hover:text-[var(--accent)]"
             >
-              {locale === 'en' ? 'Systems' : 'Hệ thống'}
+              {locale === 'en' ? 'Work' : 'Dự án'}
+            </RouterLink>
+
+            <RouterLink
+              to="/#about"
+              className="bp-focus-ring bp-transition-colors text-meta font-semibold text-[var(--text-muted)] hover:text-[var(--accent)]"
+            >
+              {locale === 'en' ? 'About' : 'Giới thiệu'}
             </RouterLink>
 
             <RouterLink
               to="/#contact"
-              className="bp-focus-ring bp-transition-colors text-meta font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              className="bp-focus-ring bp-transition-colors text-meta font-semibold text-[var(--text-muted)] hover:text-[var(--accent)]"
             >
               {locale === 'en' ? 'Contact' : 'Liên hệ'}
             </RouterLink>
@@ -110,31 +117,30 @@ export function AppLayout({ children }: AppLayoutProps) {
 
       <main id="main-content">{children}</main>
 
-      <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <div className="space-y-1">
-            <p className="text-body font-semibold text-[var(--text-primary)]">
-              {siteConfig.ownerName}
-            </p>
-            <p className="text-meta font-mono text-[var(--text-muted)]">{roleLabel}</p>
-          </div>
+      <footer className="border-t border-[var(--border-hairline)]">
+        <div className="mx-auto flex max-w-[1380px] flex-col gap-3 px-5 py-7 text-meta text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-14">
+          <p>
+            © 2026{' '}
+            <span className="font-semibold text-[var(--text-primary)]">{siteConfig.ownerName}</span>{' '}
+            · {roleLabel}
+          </p>
 
-          <div className="flex flex-wrap items-center gap-5 text-meta font-mono">
+          <div className="flex flex-wrap items-center gap-5">
             <a
               href={siteConfig.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="bp-focus-ring bp-transition-colors text-[var(--text-muted)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--text-primary)]"
+              className="bp-focus-ring bp-transition-colors font-semibold text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
             >
               GitHub
             </a>
             <a
               href={`mailto:${siteConfig.contactEmail}`}
-              className="bp-focus-ring bp-transition-colors text-[var(--text-muted)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--text-primary)]"
+              className="bp-focus-ring bp-transition-colors underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
             >
               {siteConfig.contactEmail}
             </a>
-            <span className="text-[var(--text-muted)]">MIT License</span>
+            <span>MIT License</span>
           </div>
         </div>
       </footer>

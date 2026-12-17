@@ -8,6 +8,7 @@ interface ImportMetaEnv {
   readonly VITE_SITE_URL?: string;
   readonly VITE_CONTACT_EMAIL?: string;
   readonly VITE_GITHUB_URL?: string;
+  readonly VITE_AVATAR_URL?: string;
 }
 
 interface ImportMeta {

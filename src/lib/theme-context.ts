@@ -14,22 +14,17 @@ export const ThemeContext = createContext<ThemeContextValue | null>(null);
 export function resolveInitialTheme(): Theme {
   try {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === 'light' || saved === 'dark') {
-      return saved;
+    if (saved === 'dark') {
+      return 'dark';
+    }
+    if (saved === 'light') {
+      return 'light';
     }
   } catch {
     // Ignore storage read errors.
   }
 
-  if (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-color-scheme: light)').matches
-  ) {
-    return 'light';
-  }
-
-  return 'dark';
+  return 'light';
 }
 
 export function useTheme(): ThemeContextValue {

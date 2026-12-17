@@ -51,7 +51,7 @@ export function SegmentedControl<T extends string>({
       role="radiogroup"
       aria-label={label}
       className={cn(
-        'inline-flex items-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-0.5',
+        'inline-flex items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-page)]/85 p-0.5',
         className,
       )}
     >
@@ -67,9 +67,9 @@ export function SegmentedControl<T extends string>({
             onClick={() => onChange(option.value)}
             onKeyDown={(event) => handleKeyDown(event, index)}
             className={cn(
-              'bp-focus-ring bp-transition-colors rounded px-2.5 py-1 font-mono text-[0.8125rem] font-medium whitespace-nowrap cursor-pointer',
+              'bp-focus-ring bp-transition-colors cursor-pointer rounded-full px-2.5 py-1 text-[0.8125rem] font-semibold whitespace-nowrap',
               active
-                ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
                 : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]',
             )}
           >

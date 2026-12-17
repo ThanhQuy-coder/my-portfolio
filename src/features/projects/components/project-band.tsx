@@ -1,281 +1,112 @@
 import { useLocale } from '@/lib/i18n-context';
 import { RouterLink } from '@/lib/router';
+import { cn } from '@/lib/utils';
 import type { ProjectCaseStudy, ProjectSlug } from '../types';
 
 export interface ProjectBandProps {
   project: ProjectCaseStudy;
+  index?: number;
 }
 
-function BoundaryMiniature({ slug }: { slug: ProjectSlug }) {
-  if (slug === 'repairshop') {
-    return (
-      <svg viewBox="0 0 360 190" className="h-auto w-full" aria-hidden="true">
-        <rect
-          x="12"
-          y="22"
-          width="146"
-          height="146"
-          rx="8"
-          fill="var(--bg-page)"
-          stroke="var(--border-strong)"
-        />
-        <text
-          x="26"
-          y="50"
-          fill="var(--text-primary)"
-          fontSize="13.5"
-          fontWeight="600"
-          fontFamily="IBM Plex Sans, sans-serif"
-        >
-          .NET 10 API
-        </text>
-        <text
-          x="26"
-          y="74"
-          fill="var(--accent)"
-          fontSize="11.5"
-          fontFamily="JetBrains Mono, monospace"
-        >
-          PostgreSQL + EF
-        </text>
-        <text
-          x="26"
-          y="96"
-          fill="var(--text-muted)"
-          fontSize="11.5"
-          fontFamily="JetBrains Mono, monospace"
-        >
-          11-state ticket
-        </text>
-        <text
-          x="26"
-          y="148"
-          fill="var(--text-muted)"
-          fontSize="11"
-          fontFamily="JetBrains Mono, monospace"
-        >
-          Price Authority
-        </text>
-
-        <line
-          x1="158"
-          y1="95"
-          x2="206"
-          y2="95"
-          stroke="var(--accent-boundary)"
-          strokeWidth="2"
-          strokeDasharray="4 4"
-        />
-
-        <rect
-          x="206"
-          y="22"
-          width="142"
-          height="146"
-          rx="8"
-          fill="var(--bg-page)"
-          stroke="var(--accent-boundary)"
-          strokeDasharray="4 3"
-        />
-        <text
-          x="220"
-          y="50"
-          fill="var(--text-primary)"
-          fontSize="13.5"
-          fontWeight="600"
-          fontFamily="IBM Plex Sans, sans-serif"
-        >
-          FastAPI AI
-        </text>
-        <text
-          x="220"
-          y="74"
-          fill="var(--accent-boundary)"
-          fontSize="11.5"
-          fontFamily="JetBrains Mono, monospace"
-        >
-          No direct SQL
-        </text>
-        <text
-          x="220"
-          y="96"
-          fill="var(--text-muted)"
-          fontSize="11.5"
-          fontFamily="JetBrains Mono, monospace"
-        >
-          Local Ollama
-        </text>
-        <text
-          x="220"
-          y="148"
-          fill="var(--text-muted)"
-          fontSize="11"
-          fontFamily="JetBrains Mono, monospace"
-        >
-          Draft Confirm
-        </text>
-      </svg>
-    );
-  }
-
-  if (slug === 'sap') {
-    return (
-      <svg viewBox="0 0 360 190" className="h-auto w-full" aria-hidden="true">
-        <rect
-          x="12"
-          y="18"
-          width="336"
-          height="52"
-          rx="8"
-          fill="var(--bg-page)"
-          stroke="var(--accent)"
-        />
-        <text
-          x="28"
-          y="49"
-          fill="var(--text-primary)"
-          fontSize="13"
-          fontWeight="600"
-          fontFamily="JetBrains Mono, monospace"
-        >
-          Argon2id -&gt; KEK -&gt; 256-bit DEK
-        </text>
-
-        <line
-          x1="180"
-          y1="70"
-          x2="180"
-          y2="92"
-          stroke="var(--accent-boundary)"
-          strokeWidth="2"
-          strokeDasharray="4 4"
-        />
-
-        <rect
-          x="12"
-          y="92"
-          width="336"
-          height="80"
-          rx="8"
-          fill="var(--bg-page)"
-          stroke="var(--accent-boundary)"
-          strokeDasharray="4 3"
-        />
-        <text
-          x="28"
-          y="122"
-          fill="var(--text-primary)"
-          fontSize="13"
-          fontWeight="600"
-          fontFamily="IBM Plex Sans, sans-serif"
-        >
-          Blind SQLite (.vault) + Win32 Guards
-        </text>
-        <text
-          x="28"
-          y="148"
-          fill="var(--accent-boundary)"
-          fontSize="11.5"
-          fontFamily="JetBrains Mono, monospace"
-        >
-          encrypted_blob | DPAPI | AST isolation
-        </text>
-      </svg>
-    );
-  }
-
-  return (
-    <svg viewBox="0 0 360 190" className="h-auto w-full" aria-hidden="true">
-      <rect
-        x="12"
-        y="18"
-        width="336"
-        height="52"
-        rx="8"
-        fill="var(--bg-page)"
-        stroke="var(--accent)"
-      />
-      <text
-        x="28"
-        y="49"
-        fill="var(--text-primary)"
-        fontSize="13"
-        fontWeight="600"
-        fontFamily="JetBrains Mono, monospace"
-      >
-        Cloudflare Pages (_headers)
-      </text>
-
-      <line x1="180" y1="70" x2="180" y2="92" stroke="var(--border-strong)" strokeWidth="2" />
-
-      <rect
-        x="12"
-        y="92"
-        width="336"
-        height="80"
-        rx="8"
-        fill="var(--bg-page)"
-        stroke="var(--border-strong)"
-      />
-      <text
-        x="28"
-        y="122"
-        fill="var(--text-primary)"
-        fontSize="13"
-        fontWeight="600"
-        fontFamily="IBM Plex Sans, sans-serif"
-      >
-        Blazor WASM (.NET 10) + Two-Tier JSON
-      </text>
-      <text
-        x="28"
-        y="148"
-        fill="var(--accent)"
-        fontSize="11.5"
-        fontFamily="JetBrains Mono, monospace"
-      >
-        18 categories | 219 items | zero backend
-      </text>
-    </svg>
-  );
+interface CardVisual {
+  indexLabel: string;
+  watermark: string;
+  glowClass: string;
+  dotClass: string;
+  tiltClass: string;
+  primaryStack: string;
 }
+
+const CARD_VISUALS: Record<ProjectSlug, CardVisual> = {
+  repairshop: {
+    indexLabel: '01',
+    watermark: 'RS',
+    glowClass: 'poster-glow-green',
+    dotClass: 'bg-[#4ade80]',
+    tiltClass: 'lg:-rotate-[1.2deg]',
+    primaryStack: '.NET 10 · PostgreSQL · FastAPI',
+  },
+  sap: {
+    indexLabel: '02',
+    watermark: 'SA',
+    glowClass: 'poster-glow-teal',
+    dotClass: 'bg-[#2dd4bf]',
+    tiltClass: 'md:mt-10 lg:mt-14 lg:rotate-[1deg]',
+    primaryStack: 'Python · PySide6 · Argon2id',
+  },
+  'ppe-landing-page': {
+    indexLabel: '03',
+    watermark: 'PP',
+    glowClass: 'poster-glow-amber',
+    dotClass: 'bg-[#facc15]',
+    tiltClass: 'lg:-rotate-[0.8deg]',
+    primaryStack: 'Blazor WASM · .NET 10 · Edge',
+  },
+};
 
 /**
- * Editorial showcase band for a verified Case Study on the portfolio overview page.
+ * Staggered tilted dark poster card for a verified Case Study in Selected Work.
  */
-export function ProjectBand({ project }: ProjectBandProps) {
+export function ProjectBand({ project, index }: ProjectBandProps) {
   const { locale, t, tList } = useLocale();
-  const stackLine = project.techStack
-    .flatMap((group) => group.items)
-    .slice(0, 6)
-    .join(' · ');
+  const visual = CARD_VISUALS[project.slug];
+  const displayIndex = index !== undefined ? String(index + 1).padStart(2, '0') : visual.indexLabel;
+  const leadHighlight = tList(project.highlights)[0];
 
   return (
-    <article className="grid gap-8 border-t border-[var(--border-hairline)] py-10 lg:grid-cols-[1.35fr_0.95fr] lg:items-start">
-      <div className="space-y-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h3 className="text-section font-semibold text-[var(--text-primary)]">{project.title}</h3>
-          <span className="font-mono text-meta text-[var(--accent)]">{t(project.category)}</span>
+    <article
+      className={cn(
+        'poster-card group flex min-h-[430px] flex-col justify-between overflow-hidden rounded-[18px] border border-[var(--poster-card-border)] p-6 text-[var(--poster-card-ink)] shadow-[0_24px_48px_-20px_rgba(0,0,0,0.45)] sm:min-h-[470px] sm:p-7 lg:hover:-translate-y-2 lg:hover:rotate-0',
+        visual.glowClass,
+        visual.tiltClass,
+      )}
+    >
+      {/* Top index and category */}
+      <div className="relative z-10 flex items-baseline justify-between gap-3">
+        <span className="font-display tabular-nums text-[1.45rem] leading-none text-white/60">
+          {displayIndex}
+        </span>
+        <span className="text-right text-[0.8125rem] font-medium text-white/75">
+          {t(project.category)}
+        </span>
+      </div>
+
+      {/* Giant faint 2-letter poster watermark */}
+      <span
+        aria-hidden="true"
+        className="font-display pointer-events-none absolute -right-2 -bottom-5 text-[11.5rem] leading-[0.8] text-white/[0.06] select-none"
+      >
+        {visual.watermark}
+      </span>
+
+      {/* Bottom editorial copy and actions */}
+      <div className="relative z-10 mt-10 space-y-3.5">
+        <div className="space-y-2">
+          <h3 className="font-display text-[clamp(2rem,2.7vw,2.65rem)] leading-[0.94] tracking-[-0.01em] text-white uppercase">
+            {project.title}
+          </h3>
+          <p className="text-[0.8125rem] font-medium text-[var(--poster-card-accent)]">
+            {t(project.role)}
+          </p>
         </div>
 
-        <p className="text-meta font-mono text-[var(--text-muted)]">{t(project.role)}</p>
+        <p className="text-[0.9375rem] leading-relaxed text-white/80">{t(project.summary)}</p>
 
-        <p className="text-body max-w-[65ch] text-[var(--text-primary)]">{t(project.summary)}</p>
+        {leadHighlight ? (
+          <p className="border-l-2 border-[var(--poster-card-accent)]/60 pl-3 text-[0.8125rem] leading-snug text-white/70">
+            {leadHighlight}
+          </p>
+        ) : null}
 
-        <ul className="list-disc space-y-1.5 pl-5 text-body text-[var(--text-muted)]">
-          {tList(project.highlights).map((item) => (
-            <li key={item} className="max-w-[65ch]">
-              {item}
-            </li>
-          ))}
-        </ul>
+        <div className="flex items-center gap-2 pt-1 text-[0.8125rem] font-semibold text-white/90">
+          <span aria-hidden="true" className={cn('h-2.5 w-2.5 rounded-full', visual.dotClass)} />
+          <span>{visual.primaryStack}</span>
+        </div>
 
-        <p className="pt-1 font-mono text-meta text-[var(--text-muted)]">{stackLine}</p>
-
-        <div className="flex flex-wrap items-center gap-5 pt-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/12 pt-3.5">
           <RouterLink
             to={`/projects/${project.slug}`}
-            className="bp-focus-ring bp-transition-colors inline-flex items-center gap-2 rounded-md border border-[var(--accent)] bg-[var(--accent-soft)] px-4 py-2 text-meta font-medium text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)]"
+            className="bp-focus-ring bp-transition-colors inline-flex items-center gap-1.5 rounded-full bg-[var(--poster-card-accent)] px-4 py-1.5 text-[0.8125rem] font-bold text-[#071a0e] hover:opacity-90"
           >
             <span>{locale === 'en' ? 'Open case study' : 'Đọc case study'}</span>
             <span aria-hidden="true">-&gt;</span>
@@ -285,15 +116,11 @@ export function ProjectBand({ project }: ProjectBandProps) {
             href={project.repoUrl}
             target="_blank"
             rel="noreferrer"
-            className="bp-focus-ring bp-transition-colors text-meta font-mono text-[var(--text-muted)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--text-primary)]"
+            className="bp-focus-ring bp-transition-colors text-[0.8125rem] font-semibold text-white/80 underline decoration-white/30 underline-offset-4 hover:text-white"
           >
-            {locale === 'en' ? 'Source repository' : 'Mã nguồn GitHub'}
+            {locale === 'en' ? 'GitHub repo' : 'Mã nguồn'}
           </a>
         </div>
-      </div>
-
-      <div className="rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
-        <BoundaryMiniature slug={project.slug} />
       </div>
     </article>
   );

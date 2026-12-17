@@ -70,7 +70,7 @@ const CONNECTORS: Record<ProjectSlug, readonly ConnectorLine[]> = {
 };
 
 /**
- * Interactive SVG architecture diagram grounded strictly in verified repository structure.
+ * Interactive dark-ink poster SVG architecture diagram grounded in verified repository structure.
  */
 export function ArchitectureDiagram({ diagram }: ArchitectureDiagramProps) {
   const { locale, t, tList } = useLocale();
@@ -97,11 +97,11 @@ export function ArchitectureDiagram({ diagram }: ArchitectureDiagramProps) {
   return (
     <figure
       aria-describedby={captionId}
-      className="rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+      className="poster-card poster-glow-green overflow-hidden rounded-[18px] border border-[var(--poster-card-border)] text-[var(--poster-card-ink)] shadow-[0_24px_48px_-20px_rgba(0,0,0,0.4)]"
     >
-      <div className="border-b border-[var(--border-hairline)] px-4 py-4 sm:px-6">
-        <h3 className="text-body font-semibold text-[var(--text-primary)]">{t(diagram.title)}</h3>
-        <figcaption id={captionId} className="mt-1 text-meta text-[var(--text-muted)]">
+      <div className="relative z-10 border-b border-[var(--poster-card-border)] px-5 py-4 sm:px-7">
+        <h3 className="text-body font-bold text-white">{t(diagram.title)}</h3>
+        <figcaption id={captionId} className="mt-1 text-meta text-[var(--poster-card-muted)]">
           {t(diagram.caption)}
         </figcaption>
       </div>
@@ -112,7 +112,7 @@ export function ArchitectureDiagram({ diagram }: ArchitectureDiagramProps) {
         aria-label={
           locale === 'en' ? 'Architecture diagram components' : 'Thành phần sơ đồ kiến trúc'
         }
-        className="flex flex-wrap gap-1.5 border-b border-[var(--border-hairline)] px-4 py-3 sm:px-6"
+        className="relative z-10 flex flex-wrap gap-1.5 border-b border-[var(--poster-card-border)] px-5 py-3 sm:px-7"
       >
         {diagram.nodes.map((node) => {
           const active = node.id === resolvedActiveNode.id;
@@ -124,12 +124,12 @@ export function ArchitectureDiagram({ diagram }: ArchitectureDiagramProps) {
               aria-selected={active}
               onClick={() => setActiveId(node.id)}
               className={cn(
-                'bp-focus-ring bp-transition-colors rounded-md px-2.5 py-1.5 font-mono text-[0.875rem] cursor-pointer',
+                'bp-focus-ring bp-transition-colors cursor-pointer rounded-full px-3 py-1.5 text-[0.875rem] font-semibold',
                 active
                   ? node.isBoundary
-                    ? 'bg-[var(--accent-boundary-soft)] text-[var(--accent-boundary)]'
-                    : 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                  : 'text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]',
+                    ? 'bg-[var(--poster-card-boundary)] text-[#1a1200]'
+                    : 'bg-[var(--poster-card-accent)] text-[#071a0e]'
+                  : 'text-[var(--poster-card-muted)] hover:bg-white/10 hover:text-white',
               )}
             >
               {node.label}
@@ -138,8 +138,8 @@ export function ArchitectureDiagram({ diagram }: ArchitectureDiagramProps) {
         })}
       </div>
 
-      <div className="min-w-0 p-4 sm:p-6">
-        <div className="max-w-full overflow-x-auto rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-page)] p-3 sm:p-4">
+      <div className="relative z-10 min-w-0 p-5 sm:p-7">
+        <div className="max-w-full overflow-x-auto rounded-[12px] border border-[var(--poster-card-border)] bg-[var(--poster-card-surface)] p-3 sm:p-4">
           <svg
             viewBox="0 0 904 300"
             className="h-auto w-full min-w-[620px] sm:min-w-0"
@@ -151,7 +151,11 @@ export function ArchitectureDiagram({ diagram }: ArchitectureDiagramProps) {
                 key={connector.d}
                 d={connector.d}
                 fill="none"
-                stroke={connector.boundary ? 'var(--accent-boundary)' : 'var(--border-strong)'}
+                stroke={
+                  connector.boundary
+                    ? 'var(--poster-card-boundary)'
+                    : 'var(--poster-card-border-strong)'
+                }
                 strokeWidth="2"
                 className={connector.boundary ? 'bp-flow-line' : undefined}
               />
@@ -165,11 +169,11 @@ export function ArchitectureDiagram({ diagram }: ArchitectureDiagramProps) {
               const active = node.id === resolvedActiveNode.id;
               const strokeColor = active
                 ? node.isBoundary
-                  ? 'var(--accent-boundary)'
-                  : 'var(--accent)'
+                  ? 'var(--poster-card-boundary)'
+                  : 'var(--poster-card-accent)'
                 : node.isBoundary
-                  ? 'var(--accent-boundary)'
-                  : 'var(--border-strong)';
+                  ? 'var(--poster-card-boundary)'
+                  : 'var(--poster-card-border-strong)';
 
               return (
                 <g
@@ -188,7 +192,7 @@ export function ArchitectureDiagram({ diagram }: ArchitectureDiagramProps) {
                     width={box.w}
                     height={box.h}
                     rx="8"
-                    fill={active ? 'var(--bg-elevated)' : 'var(--bg-surface)'}
+                    fill={active ? 'var(--poster-card-elevated)' : 'var(--poster-card-surface)'}
                     stroke={strokeColor}
                     strokeWidth={active ? '2.25' : '1.25'}
                     strokeDasharray={node.isBoundary ? '5 4' : undefined}
@@ -196,19 +200,21 @@ export function ArchitectureDiagram({ diagram }: ArchitectureDiagramProps) {
                   <text
                     x={box.x + 14}
                     y={box.y + 32}
-                    fill="var(--text-primary)"
+                    fill="#ffffff"
                     fontSize="14.5"
-                    fontWeight="600"
-                    fontFamily="IBM Plex Sans, sans-serif"
+                    fontWeight="700"
+                    fontFamily="Inter, sans-serif"
                   >
                     {node.label}
                   </text>
                   <text
                     x={box.x + 14}
                     y={box.y + 56}
-                    fill={node.isBoundary ? 'var(--accent-boundary)' : 'var(--accent)'}
+                    fill={
+                      node.isBoundary ? 'var(--poster-card-boundary)' : 'var(--poster-card-accent)'
+                    }
                     fontSize="11.5"
-                    fontFamily="JetBrains Mono, monospace"
+                    fontFamily="ui-monospace, monospace"
                   >
                     {node.shortLabel ?? t(node.layer)}
                   </text>
@@ -219,28 +225,26 @@ export function ArchitectureDiagram({ diagram }: ArchitectureDiagramProps) {
         </div>
 
         {/* Synchronized inspection panel (serves as accessible text equivalent for SVG) */}
-        <div className="mt-5 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 sm:p-5">
+        <div className="mt-5 rounded-[12px] border border-[var(--poster-card-border)] bg-[var(--poster-card-elevated)] p-4 sm:p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 className="text-body font-semibold text-[var(--text-primary)]">
-              {resolvedActiveNode.label}
-            </h4>
+            <h4 className="text-body font-bold text-white">{resolvedActiveNode.label}</h4>
             <span
               className={cn(
                 'font-mono text-meta',
                 resolvedActiveNode.isBoundary
-                  ? 'text-[var(--accent-boundary)]'
-                  : 'text-[var(--accent)]',
+                  ? 'text-[var(--poster-card-boundary)]'
+                  : 'text-[var(--poster-card-accent)]',
               )}
             >
               {t(resolvedActiveNode.layer)}
             </span>
           </div>
 
-          <p className="mt-2 max-w-[65ch] text-body text-[var(--text-primary)]">
+          <p className="mt-2 max-w-[65ch] text-body text-white/90">
             {t(resolvedActiveNode.summary)}
           </p>
 
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-body text-[var(--text-muted)]">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-body text-[var(--poster-card-muted)]">
             {tList(resolvedActiveNode.details).map((detail) => (
               <li key={detail} className="max-w-[65ch]">
                 {detail}
@@ -248,9 +252,9 @@ export function ArchitectureDiagram({ diagram }: ArchitectureDiagramProps) {
             ))}
           </ul>
 
-          <p className="mt-4 border-t border-[var(--border-hairline)] pt-3 font-mono text-meta break-words text-[var(--text-muted)] [overflow-wrap:anywhere]">
+          <p className="mt-4 border-t border-[var(--poster-card-border)] pt-3 font-mono text-meta break-words text-[var(--poster-card-muted)] [overflow-wrap:anywhere]">
             {locale === 'en' ? 'Verified in repo: ' : 'Xác minh trong repo: '}
-            <span className="text-[var(--text-primary)]">{resolvedActiveNode.evidence}</span>
+            <span className="text-white">{resolvedActiveNode.evidence}</span>
           </p>
         </div>
       </div>

@@ -20,16 +20,16 @@ flowchart LR
 
 ## Directory Roles (`src/`)
 
-| Directory / File         | Responsibility                                                                                  | Current Exports / Contents                                                                                      |
-| :----------------------- | :---------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
-| `src/app/`               | Application root, layout shell, route matcher, pages, and integration tests                     | `App`, `AppLayout`, `AppRouter`, `pages/{home-page,case-study-page,not-found-page}.tsx`, `App.test.tsx`         |
-| `src/features/projects/` | Verified case study domain types, repository-grounded data, interactive SVG diagrams, and tests | `ProjectCaseStudy`, `projects`, `getProjectBySlug`, `SystemTopologyStage`, `ArchitectureDiagram`, `ProjectBand` |
-| `src/components/ui/`     | Reusable, domain-agnostic UI primitives                                                         | `SegmentedControl`, `SectionHeading`, `Card` (+ subcomponents), `Badge`                                         |
-| `src/config/`            | Typed environment configuration backed by `import.meta.env`                                     | `SiteConfig`, `siteConfig` in `src/config/site.ts`                                                              |
-| `src/lib/`               | Framework-level helpers (`cn`, bilingual i18n, dark/light theme, History API router)            | `utils.ts`, `i18n.tsx`, `i18n-context.ts`, `theme.tsx`, `theme-context.ts`, `router.tsx`, `router-context.ts`   |
-| `src/test/`              | Test harness setup for Vitest + React Testing Library                                           | `setup.ts` (`@testing-library/jest-dom/vitest`, `cleanup`)                                                      |
-| `src/main.tsx`           | Browser mount point (`#root`) importing `src/index.css` and `App`                               | Root render inside `<StrictMode>`                                                                               |
-| `src/vite-env.d.ts`      | Vite client types and `ImportMetaEnv` declarations                                              | Typed `VITE_*` environment variables                                                                            |
+| Directory / File         | Responsibility                                                                                  | Current Exports / Contents                                                                                                |
+| :----------------------- | :---------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------ |
+| `src/app/`               | Application root, layout shell, route matcher, pages, and integration tests                     | `App`, `AppLayout`, `AppRouter`, `pages/{home-page,case-study-page,not-found-page}.tsx`, `App.test.tsx`                   |
+| `src/features/projects/` | Verified case study domain types, repository-grounded data, interactive SVG diagrams, and tests | `ProjectCaseStudy`, `projects`, `getProjectBySlug`, `SystemTopologyStage`, `ArchitectureDiagram`, `ProjectBand`           |
+| `src/components/ui/`     | Reusable, domain-agnostic UI primitives                                                         | `SegmentedControl`, `SectionHeading`, `PosterWordmark`, `PolaroidFrame`, `MarqueeBand`, `Card` (+ subcomponents), `Badge` |
+| `src/config/`            | Typed environment configuration backed by `import.meta.env`                                     | `SiteConfig`, `siteConfig` in `src/config/site.ts`                                                                        |
+| `src/lib/`               | Framework-level helpers (`cn`, bilingual i18n, dark/light theme, History API router)            | `utils.ts`, `i18n.tsx`, `i18n-context.ts`, `theme.tsx`, `theme-context.ts`, `router.tsx`, `router-context.ts`             |
+| `src/test/`              | Test harness setup for Vitest + React Testing Library                                           | `setup.ts` (`@testing-library/jest-dom/vitest`, `cleanup`)                                                                |
+| `src/main.tsx`           | Browser mount point (`#root`) importing `src/index.css` and `App`                               | Root render inside `<StrictMode>`                                                                                         |
+| `src/vite-env.d.ts`      | Vite client types and `ImportMetaEnv` declarations                                              | Typed `VITE_*` environment variables                                                                                      |
 
 ## Dependency Boundaries
 
@@ -45,7 +45,7 @@ Imports flow strictly upward toward `src/app/`. Lower layers must never import f
 
 ### Boundary Guidelines
 
-1. **Keep UI primitives domain-free:** `SegmentedControl`, `SectionHeading`, `Badge`, and `Card` accept generic props and styling tokens, never `ProjectCaseStudy`.
+1. **Keep UI primitives domain-free:** `SegmentedControl`, `SectionHeading`, `PosterWordmark`, `PolaroidFrame`, `MarqueeBand`, `Badge`, and `Card` accept generic props and styling tokens, never `ProjectCaseStudy`.
 2. **Expose features through barrels:** `src/app/` imports from `@/features/projects` (`src/features/projects/index.ts`) rather than reaching into internal feature subfolders.
 3. **Centralize environment reads:** Only `src/config/site.ts` reads `import.meta.env`; components and features consume `siteConfig`.
 

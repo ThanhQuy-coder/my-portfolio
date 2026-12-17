@@ -52,7 +52,7 @@ const TOPOLOGY_NODES: readonly TopologyMeta[] = [
 ];
 
 /**
- * Interactive wide architectural stage in the hero linking the three verified source repositories.
+ * Interactive dark-ink poster architectural stage linking the three verified source repositories.
  */
 export function SystemTopologyStage() {
   const { locale, t } = useLocale();
@@ -79,9 +79,9 @@ export function SystemTopologyStage() {
           ? 'Interactive verified system topology'
           : 'Sơ đồ tổng quan các hệ thống đã kiểm chứng'
       }
-      className="bp-stage-enter rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+      className="poster-card poster-glow-green overflow-hidden rounded-[18px] border border-[var(--poster-card-border)] text-[var(--poster-card-ink)] shadow-[0_24px_48px_-20px_rgba(0,0,0,0.4)]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] px-4 py-3 sm:px-6">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--poster-card-border)] px-5 py-3.5 sm:px-7">
         <div
           role="tablist"
           aria-label={locale === 'en' ? 'Select system blueprint' : 'Chọn hệ thống'}
@@ -98,10 +98,10 @@ export function SystemTopologyStage() {
                 aria-selected={active}
                 onClick={() => setSelectedSlug(node.slug)}
                 className={cn(
-                  'bp-focus-ring bp-transition-colors rounded-md px-3 py-1.5 font-mono text-[0.875rem] font-medium cursor-pointer',
+                  'bp-focus-ring bp-transition-colors cursor-pointer rounded-full px-3.5 py-1.5 text-[0.875rem] font-semibold',
                   active
-                    ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                    : 'text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]',
+                    ? 'bg-[var(--poster-card-accent)] text-[#071a0e]'
+                    : 'text-[var(--poster-card-muted)] hover:bg-white/10 hover:text-white',
                 )}
               >
                 {project?.title ?? node.slug}
@@ -110,13 +110,13 @@ export function SystemTopologyStage() {
           })}
         </div>
 
-        <span className="font-mono text-[0.875rem] text-[var(--text-muted)]">
+        <span className="font-mono text-[0.875rem] text-[var(--poster-card-muted)]">
           {t(activeMeta.domainLabel)}
         </span>
       </div>
 
-      <div className="grid gap-6 p-4 sm:p-6 lg:grid-cols-[1.45fr_1fr] lg:items-center">
-        <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-page)] p-3 sm:p-4">
+      <div className="relative z-10 grid gap-6 p-5 sm:p-7 lg:grid-cols-[1.45fr_1fr] lg:items-center">
+        <div className="overflow-hidden rounded-[12px] border border-[var(--poster-card-border)] bg-[var(--poster-card-surface)] p-3 sm:p-4">
           <svg
             viewBox="0 0 840 250"
             className="h-auto w-full"
@@ -133,7 +133,7 @@ export function SystemTopologyStage() {
               y1="125"
               x2="804"
               y2="125"
-              stroke="var(--border-hairline)"
+              stroke="rgba(255,255,255,0.12)"
               strokeWidth="1.5"
             />
             <line
@@ -141,7 +141,7 @@ export function SystemTopologyStage() {
               y1="40"
               x2="285"
               y2="210"
-              stroke="var(--border-hairline)"
+              stroke="rgba(255,255,255,0.12)"
               strokeDasharray="4 4"
             />
             <line
@@ -149,7 +149,7 @@ export function SystemTopologyStage() {
               y1="40"
               x2="555"
               y2="210"
-              stroke="var(--border-hairline)"
+              stroke="rgba(255,255,255,0.12)"
               strokeDasharray="4 4"
             />
 
@@ -157,14 +157,20 @@ export function SystemTopologyStage() {
             <path
               d="M 250 125 L 305 125"
               fill="none"
-              stroke={selectedSlug === 'repairshop' ? 'var(--accent)' : 'var(--border-strong)'}
+              stroke={
+                selectedSlug === 'repairshop'
+                  ? 'var(--poster-card-accent)'
+                  : 'rgba(255,255,255,0.28)'
+              }
               strokeWidth="2"
               className="bp-flow-line"
             />
             <path
               d="M 535 125 L 590 125"
               fill="none"
-              stroke={selectedSlug === 'sap' ? 'var(--accent)' : 'var(--border-strong)'}
+              stroke={
+                selectedSlug === 'sap' ? 'var(--poster-card-accent)' : 'rgba(255,255,255,0.28)'
+              }
               strokeWidth="2"
               className="bp-flow-line"
             />
@@ -185,26 +191,30 @@ export function SystemTopologyStage() {
                 width="226"
                 height="166"
                 rx="10"
-                fill="var(--bg-surface)"
-                stroke={selectedSlug === 'repairshop' ? 'var(--accent)' : 'var(--border-strong)'}
+                fill="var(--poster-card-elevated)"
+                stroke={
+                  selectedSlug === 'repairshop'
+                    ? 'var(--poster-card-accent)'
+                    : 'var(--poster-card-border-strong)'
+                }
                 strokeWidth={selectedSlug === 'repairshop' ? '2' : '1.25'}
               />
               <text
                 x="44"
                 y="74"
-                fill="var(--text-primary)"
+                fill="#ffffff"
                 fontSize="16"
-                fontWeight="600"
-                fontFamily="IBM Plex Sans, sans-serif"
+                fontWeight="700"
+                fontFamily="Inter, sans-serif"
               >
                 RepairShop
               </text>
               <text
                 x="44"
                 y="98"
-                fill="var(--accent)"
-                fontSize="12.5"
-                fontFamily="JetBrains Mono, monospace"
+                fill="var(--poster-card-accent)"
+                fontSize="12"
+                fontFamily="ui-monospace, monospace"
               >
                 .NET 10 + PostgreSQL
               </text>
@@ -214,25 +224,25 @@ export function SystemTopologyStage() {
                 width="186"
                 height="34"
                 rx="6"
-                fill="var(--accent-boundary-soft)"
-                stroke="var(--accent-boundary)"
+                fill="var(--poster-card-boundary-soft)"
+                stroke="var(--poster-card-boundary)"
                 strokeDasharray="4 3"
               />
               <text
                 x="56"
                 y="137"
-                fill="var(--accent-boundary)"
+                fill="var(--poster-card-boundary)"
                 fontSize="11.5"
-                fontFamily="JetBrains Mono, monospace"
+                fontFamily="ui-monospace, monospace"
               >
                 AI isolated (no SQL)
               </text>
               <text
                 x="44"
                 y="180"
-                fill="var(--text-muted)"
+                fill="rgba(255,255,255,0.72)"
                 fontSize="12"
-                fontFamily="JetBrains Mono, monospace"
+                fontFamily="ui-monospace, monospace"
               >
                 11-state machine
               </text>
@@ -254,26 +264,30 @@ export function SystemTopologyStage() {
                 width="226"
                 height="166"
                 rx="10"
-                fill="var(--bg-surface)"
-                stroke={selectedSlug === 'sap' ? 'var(--accent)' : 'var(--border-strong)'}
+                fill="var(--poster-card-elevated)"
+                stroke={
+                  selectedSlug === 'sap'
+                    ? 'var(--poster-card-accent)'
+                    : 'var(--poster-card-border-strong)'
+                }
                 strokeWidth={selectedSlug === 'sap' ? '2' : '1.25'}
               />
               <text
                 x="327"
                 y="74"
-                fill="var(--text-primary)"
+                fill="#ffffff"
                 fontSize="16"
-                fontWeight="600"
-                fontFamily="IBM Plex Sans, sans-serif"
+                fontWeight="700"
+                fontFamily="Inter, sans-serif"
               >
                 SAP
               </text>
               <text
                 x="327"
                 y="98"
-                fill="var(--accent)"
-                fontSize="12.5"
-                fontFamily="JetBrains Mono, monospace"
+                fill="var(--poster-card-accent)"
+                fontSize="12"
+                fontFamily="ui-monospace, monospace"
               >
                 PySide6 + SQLite
               </text>
@@ -283,25 +297,25 @@ export function SystemTopologyStage() {
                 width="186"
                 height="34"
                 rx="6"
-                fill="var(--accent-boundary-soft)"
-                stroke="var(--accent-boundary)"
+                fill="var(--poster-card-boundary-soft)"
+                stroke="var(--poster-card-boundary)"
                 strokeDasharray="4 3"
               />
               <text
                 x="339"
                 y="137"
-                fill="var(--accent-boundary)"
+                fill="var(--poster-card-boundary)"
                 fontSize="11.5"
-                fontFamily="JetBrains Mono, monospace"
+                fontFamily="ui-monospace, monospace"
               >
                 Argon2id + Blind Blob
               </text>
               <text
                 x="327"
                 y="180"
-                fill="var(--text-muted)"
+                fill="rgba(255,255,255,0.72)"
                 fontSize="12"
-                fontFamily="JetBrains Mono, monospace"
+                fontFamily="ui-monospace, monospace"
               >
                 3 AST-isolated apps
               </text>
@@ -323,28 +337,30 @@ export function SystemTopologyStage() {
                 width="226"
                 height="166"
                 rx="10"
-                fill="var(--bg-surface)"
+                fill="var(--poster-card-elevated)"
                 stroke={
-                  selectedSlug === 'ppe-landing-page' ? 'var(--accent)' : 'var(--border-strong)'
+                  selectedSlug === 'ppe-landing-page'
+                    ? 'var(--poster-card-accent)'
+                    : 'var(--poster-card-border-strong)'
                 }
                 strokeWidth={selectedSlug === 'ppe-landing-page' ? '2' : '1.25'}
               />
               <text
                 x="610"
                 y="74"
-                fill="var(--text-primary)"
+                fill="#ffffff"
                 fontSize="16"
-                fontWeight="600"
-                fontFamily="IBM Plex Sans, sans-serif"
+                fontWeight="700"
+                fontFamily="Inter, sans-serif"
               >
                 PPE.LandingPage
               </text>
               <text
                 x="610"
                 y="98"
-                fill="var(--accent)"
-                fontSize="12.5"
-                fontFamily="JetBrains Mono, monospace"
+                fill="var(--poster-card-accent)"
+                fontSize="12"
+                fontFamily="ui-monospace, monospace"
               >
                 Blazor WASM (.NET 10)
               </text>
@@ -354,24 +370,24 @@ export function SystemTopologyStage() {
                 width="186"
                 height="34"
                 rx="6"
-                fill="var(--accent-soft)"
-                stroke="var(--accent)"
+                fill="var(--poster-card-accent-soft)"
+                stroke="var(--poster-card-accent)"
               />
               <text
                 x="622"
                 y="137"
-                fill="var(--accent)"
+                fill="var(--poster-card-accent)"
                 fontSize="11.5"
-                fontFamily="JetBrains Mono, monospace"
+                fontFamily="ui-monospace, monospace"
               >
                 18 groups / 219 items
               </text>
               <text
                 x="610"
                 y="180"
-                fill="var(--text-muted)"
+                fill="rgba(255,255,255,0.72)"
                 fontSize="12"
-                fontFamily="JetBrains Mono, monospace"
+                fontFamily="ui-monospace, monospace"
               >
                 Zero backend / CDN
               </text>
@@ -380,19 +396,17 @@ export function SystemTopologyStage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="text-section font-semibold text-[var(--text-primary)]">
+          <h3 className="font-display text-[clamp(1.9rem,3vw,2.65rem)] leading-[0.95] text-white uppercase">
             {activeProject.title}
-          </h2>
-          <p className="text-body max-w-[65ch] text-[var(--text-muted)]">
+          </h3>
+          <p className="text-body max-w-[65ch] text-[var(--poster-card-muted)]">
             {t(activeMeta.boundarySummary)}
           </p>
-          <p className="text-meta font-mono text-[var(--text-primary)]">
-            {activeMeta.verifiedStack}
-          </p>
+          <p className="font-mono text-meta text-white/90">{activeMeta.verifiedStack}</p>
           <div className="pt-1">
             <RouterLink
               to={`/projects/${activeProject.slug}`}
-              className="bp-focus-ring bp-transition-colors inline-flex items-center gap-2 rounded-md border border-[var(--accent)] bg-[var(--accent-soft)] px-4 py-2 text-meta font-medium text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)]"
+              className="bp-focus-ring bp-transition-colors inline-flex items-center gap-2 rounded-full bg-[var(--poster-card-accent)] px-5 py-2.5 text-meta font-bold text-[#071a0e] hover:opacity-90"
             >
               <span>
                 {locale === 'en'
