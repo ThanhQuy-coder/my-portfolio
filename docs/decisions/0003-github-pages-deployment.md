@@ -23,4 +23,4 @@ Configure `base: '/my-portfolio/'` in `vite.config.ts`, make `RouterProvider` an
 
 ## Status
 
-Accepted
+Superseded by [ADR-0004](./0004-cloudflare-pages-deployment.md)

@@ -8,13 +8,13 @@ Tài liệu theo dõi trạng thái hiện tại của dự án. AI Agent đọc
 
 ## Tiếp theo
 
-1. **Triển khai bản cập nhật lên GitHub Pages:** Chạy `npm run deploy` để đẩy giao diện Poster mới lên nhánh `gh-pages` (`https://thanhquy-coder.github.io/my-portfolio/`).
+1. **Push `main` lên remote và kiểm tra Cloudflare Pages:** Push commit sửa `base: '/'` lên `origin/main` để Cloudflare Pages tự chạy `npm run build` (output `dist`, không tạo `404.html`), sau đó kiểm tra live URL và reload trực tiếp trên `/projects/:slug`.
 2. **Bổ sung thông tin mở rộng (tùy chọn):** Cập nhật `VITE_SITE_URL`, `VITE_AVATAR_URL` (ảnh chân dung riêng), link LinkedIn hoặc CV PDF nếu muốn công bố thêm ngoài GitHub và email.
 3. **Mở rộng section mới khi có thêm bằng chứng:** Dùng `.agents/skills/add-feature/SKILL.md` nếu muốn thêm section kinh nghiệm làm việc (`ExperienceEntry`) hoặc dự án mới trong tương lai.
 
 ## Bị chặn
 
-- **Liên kết bổ sung (`TODO(owner)`):** Chưa có domain riêng ngoài GitHub Pages (`VITE_SITE_URL`) và link LinkedIn (nếu cần công bố).
+- **Liên kết bổ sung (`TODO(owner)`):** Chưa gán URL production Cloudflare Pages / custom domain chính thức vào `VITE_SITE_URL` và link LinkedIn (nếu cần công bố).
 
 ## Nhật ký phiên
 
@@ -26,3 +26,4 @@ Tài liệu theo dõi trạng thái hiện tại của dự án. AI Agent đọc
 | 2026-12-16 (Phiên 4) | Cấu hình `base: '/my-portfolio/'` trong `vite.config.ts`; nâng cấp `RouterProvider` & `RouterLink` hỗ trợ `import.meta.env.BASE_URL` kèm unit test; cài `gh-pages` (`--save-dev`), thêm script `predeploy` (`dist/404.html` SPA fallback) & `deploy`; chạy `npm run deploy` lên nhánh `gh-pages`; cập nhật tài liệu & `ADR-0003`.                                                                                                                                                                                                              | Chờ kiểm tra thực tế URL live `https://thanhquy-coder.github.io/my-portfolio/` sau khi GitHub Pages build xong. |
 | 2026-12-16 (Phiên 5) | Sửa CI thất bại do `README.md` thiếu dòng kết thúc; chạy kiểm tra định dạng, lint, test và build.                                                                                                                                                                                                                                                                                                                                                                                                                                              | —                                                                                                               |
 | 2026-12-18 (Phiên 6) | Thiết kế lại toàn bộ UI sang phong cách **Green Archival Poster Editorial** (`Anton` + `Inter`, nền giấy `#efece6` + fractal noise + xanh lá `#127838`, giữ chế độ Dark `#111512` + `#22c55e` & song ngữ `EN/VI`); tạo `PosterWordmark`, `PolaroidFrame` (avatar GitHub + fallback SVG `TQ`), `MarqueeBand`; chuyển 3 dự án thành staggered dark poster cards kết hợp `SystemTopologyStage`, mở rộng `About Me` với 4 mảng kỹ thuật, đồng bộ `CaseStudyPage` và `NotFoundPage`; xác minh trực quan trên Desktop `1440x900` & Mobile `390x844`. | Chưa chạy lại `npm run deploy` sau khi cập nhật giao diện Poster mới.                                           |
+| 2026-12-18 (Phiên 7) | Kiểm tra nguyên nhân lỗi deploy Cloudflare Pages; đổi `base` từ `'/my-portfolio/'` sang `'/'` trong `vite.config.ts` (giữ nguyên `package.json`); thêm `ADR-0004` (supersede `ADR-0003`), đồng bộ `README.md`, `docs/ARCHITECTURE.md`, `CHANGELOG.md`, `docs/TASKS.md`; xác minh `lint`, `format:check`, `test`, `build` và đường dẫn `/assets/*` trong `dist/index.html` (không có `dist/404.html`).                                                                                                                                          | Chờ người dùng push commit lên `origin/main` để Cloudflare Pages tự build lại.                                  |

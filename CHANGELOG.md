@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Switched default Vite `base` from `'/my-portfolio/'` to `'/'` for Cloudflare Pages root-path deployment, updated deployment documentation, and recorded [ADR-0004](./docs/decisions/0004-cloudflare-pages-deployment.md) (superseding [ADR-0003](./docs/decisions/0003-github-pages-deployment.md)).
+
 ### Added
 
 - Minimal Vite + React 19 + TypeScript (strict) + Tailwind CSS v4 + Vitest + ESLint + Prettier project skeleton (`src/app/`, `src/features/projects/`, `src/components/ui/`, `src/config/site.ts`, `src/lib/utils.ts`, and `App` smoke test).

@@ -14,8 +14,8 @@ flowchart LR
   Features --> AppShell["App Shell, Pages, and Router (src/app/)"]
   Data --> AppShell
   AppShell --> Entry["DOM Entry (src/main.tsx, index.html)"]
-  Entry --> Build["Vite Static Build (dist/, base: /my-portfolio/)"]
-  Build --> Deploy["Static Hosting (GitHub Pages via gh-pages, Cloudflare Pages alternative)"]
+  Entry --> Build["Vite Static Build (dist/, base: /)"]
+  Build --> Deploy["Static Hosting (Cloudflare Pages)"]
 ```
 
 ## Directory Roles (`src/`)
@@ -51,7 +51,7 @@ Imports flow strictly upward toward `src/app/`. Lower layers must never import f
 
 ## Static Build & Deployment
 
-- **Type-check & bundle:** `npm run build` executes `tsc -b` (project references for `tsconfig.app.json` and `tsconfig.node.json`) followed by `vite build` with `base: '/my-portfolio/'`, emitting static files into `dist/`.
-- **Primary host — GitHub Pages (`gh-pages`):** `src/lib/router.tsx` reads `import.meta.env.BASE_URL` so routes (`/`, `/projects/:slug`) resolve cleanly under `/my-portfolio/`. Running `npm run deploy` executes `predeploy` (building `dist/` and copying `dist/index.html` to `dist/404.html` for SPA deep-link reloads) and publishes `dist/` to the `gh-pages` branch (`https://thanhquy-coder.github.io/my-portfolio/`).
-- **Alternative host — Cloudflare Pages:** Serving from a root domain (`/`) requires switching `base` back to `'/'` in `vite.config.ts` and running `npm run build` (`dist/` without `404.html`).
-- **Architectural Decisions:** Significant structural changes are recorded under [docs/decisions/](./decisions/0001-record-architecture-decisions.md), [ADR-0002 (Client-Side Routing)](./decisions/0002-client-side-routing.md), and [ADR-0003 (GitHub Pages Deployment)](./decisions/0003-github-pages-deployment.md).
+- **Type-check & bundle:** `npm run build` executes `tsc -b` (project references for `tsconfig.app.json` and `tsconfig.node.json`) followed by `vite build` with `base: '/'`, emitting static files into `dist/`.
+- **Primary host — Cloudflare Pages:** `src/lib/router.tsx` reads `import.meta.env.BASE_URL` (`'/'`) so routes (`/`, `/projects/:slug`) resolve cleanly at the root path. Cloudflare Pages runs `npm run build` and serves `dist/` without `404.html`, enabling automatic SPA fallback for deep-link reloads.
+- **Legacy host — GitHub Pages (`gh-pages`):** Superseded by ADR-0004; `predeploy` and `deploy` remain in `package.json` for historical reference (see [ADR-0003](./decisions/0003-github-pages-deployment.md)).
+- **Architectural Decisions:** Significant structural changes are recorded under [docs/decisions/](./decisions/0001-record-architecture-decisions.md), [ADR-0002 (Client-Side Routing)](./decisions/0002-client-side-routing.md), [ADR-0003 (GitHub Pages Deployment)](./decisions/0003-github-pages-deployment.md), and [ADR-0004 (Cloudflare Pages Deployment)](./decisions/0004-cloudflare-pages-deployment.md).

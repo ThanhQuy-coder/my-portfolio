@@ -9,7 +9,7 @@ Personal portfolio web application for **Thanh Quy** (Backend & Full-stack Softw
 - **Architecture:** Feature-based Modular Frontend (Static Data-Driven, zero backend runtime dependency)
 - **Testing:** Vitest `5.1.x`, React Testing Library `16.3.x`, `@testing-library/jest-dom`, `jsdom`
 - **Code Quality:** ESLint `10.17.x` (flat config), `typescript-eslint`, Prettier `3.10.x`
-- **Hosting:** Static build deployed via `gh-pages` to GitHub Pages (Cloudflare Pages supported as alternative)
+- **Hosting:** Static build deployed to Cloudflare Pages at the root path `/`
 
 ## Prerequisites
 
@@ -47,17 +47,17 @@ Personal portfolio web application for **Thanh Quy** (Backend & Full-stack Softw
 
 ## Available Scripts
 
-| Command                | Description                                                                                            |
-| :--------------------- | :----------------------------------------------------------------------------------------------------- |
-| `npm run dev`          | Start the Vite development server with HMR                                                             |
-| `npm run build`        | Type-check (`tsc -b`) and produce the production static bundle in `dist/`                              |
-| `npm run preview`      | Preview the production build locally                                                                   |
-| `npm run deploy`       | Build via `predeploy` (with `dist/404.html` SPA fallback) and publish `dist/` to the `gh-pages` branch |
-| `npm run lint`         | Run ESLint across the repository                                                                       |
-| `npm run format`       | Format supported files in place with Prettier                                                          |
-| `npm run format:check` | Check formatting without modifying files                                                               |
-| `npm test`             | Run Vitest in watch mode                                                                               |
-| `npm test -- --run`    | Run the Vitest test suite once (used in CI)                                                            |
+| Command                | Description                                                                                                 |
+| :--------------------- | :---------------------------------------------------------------------------------------------------------- |
+| `npm run dev`          | Start the Vite development server with HMR                                                                  |
+| `npm run build`        | Type-check (`tsc -b`) and produce the production static bundle in `dist/`                                   |
+| `npm run preview`      | Preview the production build locally                                                                        |
+| `npm run deploy`       | Legacy `gh-pages` script left in `package.json` (now builds with `base: '/'` unless `--base` is overridden) |
+| `npm run lint`         | Run ESLint across the repository                                                                            |
+| `npm run format`       | Format supported files in place with Prettier                                                               |
+| `npm run format:check` | Check formatting without modifying files                                                                    |
+| `npm test`             | Run Vitest in watch mode                                                                                    |
+| `npm test -- --run`    | Run the Vitest test suite once (used in CI)                                                                 |
 
 ## Project Structure
 
@@ -77,15 +77,16 @@ Personal portfolio web application for **Thanh Quy** (Backend & Full-stack Softw
 
 ## Deployment
 
-### Primary: GitHub Pages (`gh-pages`)
+### Primary: Cloudflare Pages (Root Path)
 
-- `vite.config.ts` sets `base: '/my-portfolio/'`, and the History API router (`src/lib/router.tsx`) reads `import.meta.env.BASE_URL` so deep links resolve under `/my-portfolio/`.
-- Running `npm run deploy` executes `predeploy` (`npm run build` + copying `dist/index.html` to `dist/404.html` for SPA fallback) and pushes `dist/` to the `gh-pages` branch (`https://thanhquy-coder.github.io/my-portfolio/`).
-- Recorded in [ADR-0003](./docs/decisions/0003-github-pages-deployment.md).
+- `vite.config.ts` sets `base: '/'`, and the History API router (`src/lib/router.tsx`) reads `import.meta.env.BASE_URL` so routes (`/`, `/projects/:slug`) resolve cleanly at the root path.
+- Configure Cloudflare Pages with Build command `npm run build` and Build output directory `dist` (do **not** generate `dist/404.html` or run `npm run predeploy`, so Cloudflare Pages' built-in SPA fallback handles deep-link reloads).
+- Optionally set `NODE_VERSION=22` and public `VITE_*` variables in Cloudflare Pages project settings.
+- Recorded in [ADR-0004](./docs/decisions/0004-cloudflare-pages-deployment.md).
 
-### Alternative: Cloudflare Pages (Root Domain)
+### Legacy: GitHub Pages (`gh-pages`)
 
-If deploying to a root domain on Cloudflare Pages (`/`), set `base: '/'` in `vite.config.ts` (instead of `'/my-portfolio/'`), use `npm run build` with output directory `dist` (without `404.html`), and configure public `VITE_*` variables in project settings.
+`predeploy` and `deploy` remain untouched in `package.json` (superseded by [ADR-0004](./docs/decisions/0004-cloudflare-pages-deployment.md)). If publishing to a `/my-portfolio/` project subpath again, pass `--base=/my-portfolio/` to `vite build` before generating `dist/404.html` (see [ADR-0003](./docs/decisions/0003-github-pages-deployment.md)).
 
 ## Project Repositories
 
@@ -104,6 +105,7 @@ Featured engineering projects maintained under [ThanhQuy-coder](https://github.c
 - [Architecture Decision Records (ADRs)](./docs/decisions/0001-record-architecture-decisions.md)
 - [ADR-0002: Client-Side Routing](./docs/decisions/0002-client-side-routing.md)
 - [ADR-0003: GitHub Pages Deployment](./docs/decisions/0003-github-pages-deployment.md)
+- [ADR-0004: Cloudflare Pages Deployment](./docs/decisions/0004-cloudflare-pages-deployment.md)
 - [Contributing Guide](./CONTRIBUTING.md)
 - [Changelog](./CHANGELOG.md)
 - [AI Agent Guide](./AGENTS.md)
